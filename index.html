@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LM Higienização | Limpeza de Ar-Condicionado no Rio de Janeiro</title>
+  <meta name="description" content="Higienização completa de ar-condicionado Split e de Janela no Rio de Janeiro. Atendimento rápido direto pelo WhatsApp." />
+  <style>
+    :root {
+      --azul-escuro: #0B4F78;
+      --azul-claro: #1E9AD6;
+      --fundo-gelo: #F4FAFD;
+      --branco: #FFFFFF;
+      --texto: #1E293B;
+      --texto-suave: #475569;
+      --whatsapp: #25D366;
+      --whatsapp-hover: #1EBE5B;
+      --sombra: 0 10px 25px rgba(11, 79, 120, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fundo-gelo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: var(--azul-escuro);
+      color: var(--branco);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .card-img {
+      height: 58px;
+      width: auto;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .service-img {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      margin: 0 auto 16px;
+    }
+
+    .btn-header {
+      background-color: var(--whatsapp);
+      color: var(--branco);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-header:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(160deg, var(--azul-escuro) 0%, #0E6BA0 65%, var(--azul-claro) 100%);
+      color: var(--branco);
+      padding: 72px 0 80px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.18;
+      max-width: 780px;
+      margin: 0 auto 18px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: #E0F2FE;
+    }
+
+    .btn-wpp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--whatsapp);
+      color: var(--branco);
+      text-decoration: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-wpp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #CBEAFF;
+    }
+
+    /* Seções */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      color: var(--azul-escuro);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--texto-suave);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Cards de Sinais */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--branco);
+      border-radius: 14px;
+      padding: 26px 22px;
+      box-shadow: var(--sombra);
+      border-top: 4px solid var(--azul-claro);
+    }
+
+    .card-icon {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--azul-escuro);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    /* Serviços */
+    .services-bg {
+      background-color: var(--branco);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .service-box {
+      background: var(--fundo-gelo);
+      border: 1px solid #D5ECF8;
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .service-box h3 {
+      color: var(--azul-escuro);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .service-list li {
+      margin-bottom: 10px;
+      padding-left: 24px;
+      position: relative;
+      color: var(--texto);
+      font-size: 0.97rem;
+    }
+
+    .service-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--azul-claro);
+      font-weight: 900;
+    }
+
+    /* Diferenciais */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .why-item {
+      background: var(--branco);
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: var(--sombra);
+    }
+
+    .why-item h3 {
+      color: var(--azul-escuro);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .why-item p {
+      font-size: 0.93rem;
+      color: var(--texto-suave);
+    }
+
+    /* CTA Final */
+    .cta-box {
+      background: var(--azul-escuro);
+      color: var(--branco);
+      border-radius: 20px;
+      padding: 48px 28px;
+      text-align: center;
+      box-shadow: var(--sombra);
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: #CBEAFF;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    /* Rodapé */
+    footer {
+      background: #073856;
+      color: #CBEAFF;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--branco);
+    }
+
+    /* Botão Flutuante WhatsApp */
+    .float-wpp {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background-color: var(--whatsapp);
+      color: var(--branco);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      transition: transform 0.2s ease;
+    }
+
+    .float-wpp:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 600px) {
+      .brand span {
+        display: none;
+      }
+      .hero {
+        padding: 54px 0 62px;
+      }
+      .btn-wpp {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="LM Higienização - início">
+        <img class="logo" src="img/logo-lm.png" alt="LM Higienização - Ar-Condicionado" />
+      </a>
+      <a class="btn-header" href="https://wa.me/5521970240365?text=Ol%C3%A1!%20Vi%20o%20site%20da%20LM%20Higieniza%C3%A7%C3%A3o%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- Topo / Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Atendimento no Rio de Janeiro • Residencial e Comercial</div>
+      <h1>Seu ar-condicionado voltou a gelar como novo e sem pingar.</h1>
+      <p>Higienização completa e preventiva para aparelhos Split e de Janela no Rio de Janeiro. Atendimento rápido na sua residência ou comércio.</p>
+      <a class="btn-wpp" href="https://wa.me/5521970240365?text=Ol%C3%A1!%20Vi%20o%20site%20da%20LM%20Higieniza%C3%A7%C3%A3o%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        Pedir Orçamento no WhatsApp
+      </a>
+      <div class="hero-note">Orçamento rápido e sem compromisso • (21) 97024-0365</div>
+    </div>
+  </section>
+
+  <!-- Sinais de Alerta -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Seu aparelho apresenta algum destes sinais?</h2>
+        <p>Na maioria das vezes, o problema não é falta de gás — é falta de higienização interna.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <img class="card-img" src="img/icone-termometro.png" alt="" />
+          <h3>Ar gelando pouco?</h3>
+          <p>A sujeira interna bloqueia a passagem do ar e força o motor.</p>
+        </div>
+
+        <div class="card">
+          <img class="card-img" src="img/icone-gotas.png" alt="" />
+          <h3>Aparelho pingando?</h3>
+          <p>Dreno entupido ou bandeja suja causam vazamentos na parede.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🤧</div>
+          <h3>Mau cheiro ou alergia?</h3>
+          <p>Acúmulo de fungos, ácaros e bactérias prejudica a saúde da família.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Conta de luz alta?</h3>
+          <p>O aparelho sujo trabalha dobrado e consome muito mais energia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section class="services-bg">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nossos Serviços</h2>
+        <p>Limpeza técnica com cuidado total para não sujar sua casa ou comércio.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="service-box">
+          <img class="service-img" src="img/split.png" alt="Ilustração de ar-condicionado Split" />
+          <h3>❄️ Ar-Condicionado Split</h3>
+          <p>Limpeza profunda da evaporadora (parte interna), filtros, turbina, bandeja de dreno e aplicação de bactericida.</p>
+          <ul class="service-list">
+            <li>Limpeza profunda da evaporadora</li>
+            <li>Filtros, turbina e bandeja de dreno</li>
+            <li>Aplicação de bactericida</li>
+            <li>Sem sujeira na sua parede ou móveis</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <img class="service-img" src="img/janela.png" alt="Ilustração de ar-condicionado de Janela" />
+          <h3>🌬️ Ar-Condicionado de Janela</h3>
+          <p>Higienização completa do sistema para máxima eficiência térmica.</p>
+          <ul class="service-list">
+            <li>Sistema completo higienizado</li>
+            <li>Serpentina e hélice</li>
+            <li>Gabinete para máxima eficiência térmica</li>
+            <li>Teste de funcionamento e drenagem</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que escolher -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Por que chamar a LM Higienização?</h2>
+        <p>Trabalho honesto, caprichoso e atendimento direto do início ao fim.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>Atendimento Direto</h3>
+          <p>Você fala e agenda direto com o técnico responsável, sem intermediários.</p>
+        </div>
+        <div class="why-item">
+          <h3>Cuidado com o Ambiente</h3>
+          <p>Proteção do local durante o serviço para não sujar paredes, pisos ou móveis.</p>
+        </div>
+        <div class="why-item">
+          <h3>Produtos Adequados</h3>
+          <p>Uso de produtos específicos para refrigeração que eliminam fungos sem danificar o aparelho.</p>
+        </div>
+        <div class="why-item">
+          <h3>Orçamento Sem Compromisso</h3>
+          <p>Avaliação rápida pelo WhatsApp informando o modelo/BTUs do aparelho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada Final -->
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Não espere o aparelho parar de gelar no calor.</h2>
+        <p>Agende sua limpeza hoje mesmo.</p>
+        <a class="btn-wpp" href="https://wa.me/5521970240365?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20higieniza%C3%A7%C3%A3o%20de%20ar-condicionado." target="_blank" rel="noopener">
+          Chamar no WhatsApp: (21) 97024-0365
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <p><strong>LM Higienização</strong> — Especialista em Limpeza de Ar-Condicionado</p>
+      <p>Atendimento no Rio de Janeiro e Região (DDD 21) • Seg a Sáb, das 8h às 18h</p>
+      <p>WhatsApp: (21) 97024-0365</p>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante -->
+  <a class="float-wpp" href="https://wa.me/5521970240365?text=Ol%C3%A1!%20Vi%20o%20site%20da%20LM%20Higieniza%C3%A7%C3%A3o%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    💬
+  </a>
+
+</body>
+</html>
